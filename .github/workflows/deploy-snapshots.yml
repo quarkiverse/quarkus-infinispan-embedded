@@ -22,5 +22,5 @@ jobs:
     uses: quarkiverse/.github/.github/workflows/perform-release.yml@main
     secrets: inherit
     with:
-      ref: main
-      version: 999-SNAPSHOT
+      ref: 2.x
+      version: 2.1.2-SNAPSHOT
