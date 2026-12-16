@@ -13,7 +13,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.quarkiverse.infinispan.embedded.Embedded;
 import io.quarkus.arc.Arc;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 public class InfinispanEmbeddedConfigTest {
 
@@ -26,7 +26,7 @@ public class InfinispanEmbeddedConfigTest {
     Cache<String, String> cache2;
 
     @RegisterExtension
-    static final QuarkusUnitTest config = new QuarkusUnitTest()
+    static final QuarkusExtensionTest config = new QuarkusExtensionTest()
             .withConfigurationResource("empty-application-infinispan-embedded.properties");
 
     @Test

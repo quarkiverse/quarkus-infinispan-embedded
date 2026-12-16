@@ -131,15 +131,18 @@ add the `infinispan-query` dependency explicitly:
 ----
 
 The Hibernate Search version must match the Infinispan version.
-If necessary, import the Hibernate Search BOM to override the
-Quarkus-provided version.
+Quarkus 4 manages Hibernate Search 9, which `infinispan-query` 16.3 does not support yet:
+the cache fails to start with a `NoClassDefFoundError` for
+`org.hibernate.search.util.common.reflect.spi.ValueHandleFactory`.
+Import the Hibernate Search BOM in the `dependencyManagement` section, before the Quarkus BOM,
+to override the Quarkus-provided version.
 
 [source,xml]
 ----
 <dependency>
     <groupId>org.hibernate.search</groupId>
     <artifactId>hibernate-search-bom</artifactId>
-    <version>7.1.2.Final</version>
+    <version>8.4.0.Final</version>
     <type>pom</type>
     <scope>import</scope>
 </dependency>

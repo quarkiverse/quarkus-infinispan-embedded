@@ -32,13 +32,13 @@ import io.quarkiverse.infinispan.embedded.runtime.cache.InfinispanCacheInfo;
 import io.quarkus.cache.Cache;
 import io.quarkus.cache.CompositeCacheKey;
 import io.quarkus.logging.Log;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.smallrye.mutiny.Uni;
 
 public class InfinispanEmbeddedCacheTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest config = new QuarkusUnitTest()
+    static final QuarkusExtensionTest config = new QuarkusExtensionTest()
             .withEmptyApplication()
             .withConfigurationResource("empty-application-infinispan-embedded.properties");
 
