@@ -12,7 +12,6 @@ import org.infinispan.AdvancedCache;
 import org.infinispan.Cache;
 import org.infinispan.manager.EmbeddedCacheManager;
 
-import io.smallrye.common.annotation.NonBlocking;
 import io.smallrye.mutiny.Uni;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
@@ -23,7 +22,6 @@ public class InfinispanEmbeddedCacheJsonRPCService {
     @Inject
     EmbeddedCacheManager manager;
 
-    @NonBlocking
     public JsonArray getAll() {
         Collection<String> names = manager.getCacheNames();
         List<AdvancedCache> allCaches = new ArrayList<>(names.size());
@@ -61,7 +59,6 @@ public class InfinispanEmbeddedCacheJsonRPCService {
         }
     }
 
-    @NonBlocking
     public JsonObject refresh(String name) {
         AdvancedCache advancedCache = getAdvancedCache(name);
         if (advancedCache != null) {

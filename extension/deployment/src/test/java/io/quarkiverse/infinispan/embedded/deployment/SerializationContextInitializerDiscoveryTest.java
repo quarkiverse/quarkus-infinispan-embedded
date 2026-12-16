@@ -8,7 +8,7 @@ import org.infinispan.manager.EmbeddedCacheManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 /**
  * Integration test for SerializationContextInitializer discovery improvements. (issue #53)
@@ -29,7 +29,7 @@ public class SerializationContextInitializerDiscoveryTest {
     EmbeddedCacheManager cacheManager;
 
     @RegisterExtension
-    static final QuarkusUnitTest config = new QuarkusUnitTest()
+    static final QuarkusExtensionTest config = new QuarkusExtensionTest()
             .withConfigurationResource("empty-application-infinispan-embedded.properties")
             .addBuildChainCustomizer(buildChainBuilder -> {
                 // Index the test-lib dependency to ensure LibrarySerializationContextInitializer is discovered

@@ -158,8 +158,8 @@ class InfinispanEmbeddedProcessor {
         // Protostream
         // Use CombinedIndex to include both application classes and dependencies
         IndexView combinedIndex = combinedIndexBuildItem.getIndex();
-        Collection<ClassInfo> initializerClasses = combinedIndex.getAllKnownImplementors(DotName.createSimple(
-                SerializationContextInitializer.class.getName()));
+        Collection<ClassInfo> initializerClasses = new ArrayList<>(combinedIndex.getAllKnownImplementors(DotName.createSimple(
+                SerializationContextInitializer.class.getName())));
         initializerClasses
                 .addAll(combinedIndex.getAllKnownImplementors(DotName.createSimple(GeneratedSchema.class.getName())));
 
@@ -289,9 +289,9 @@ class InfinispanEmbeddedProcessor {
             Set<DotName> excludedClasses) {
         Collection<ClassInfo> classInfos;
         if (isInterface) {
-            classInfos = indexView.getAllKnownImplementors(DotName.createSimple(className));
+            classInfos = new ArrayList<>(indexView.getAllKnownImplementors(DotName.createSimple(className)));
         } else {
-            classInfos = indexView.getAllKnownSubclasses(DotName.createSimple(className));
+            classInfos = new ArrayList<>(indexView.getAllKnownSubclasses(DotName.createSimple(className)));
         }
 
         classInfos.removeIf(ci -> excludedClasses.contains(ci.name()));
